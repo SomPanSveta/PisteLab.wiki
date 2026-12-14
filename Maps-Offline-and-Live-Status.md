@@ -4,10 +4,12 @@ PisteLab uses **MapLibre Native** with **100% API-key-free open map sources** �
 
 ---
 
-## 1. Basemaps, 3D Relief & Ski Overlays
+## 1. Basemaps, 3D Relief & Unified Map Layers Sheet (`v0.22.0`)
+- **Unified Map Layers Bottom Sheet & Decluttered Map Canvas:** All map controls — **Base Map**, **3D Terrain Tilt** (`0° ↔ 52°`), **Live Lifts / Pistes / Queues**, and **Animated Precipitation Radar** — live in a single **Map Layers** bottom sheet, keeping the map canvas clean with just **3 glove-friendly buttons** (**Recenter**, **Layers**, **Fullscreen**).
+- **Streamlined 1-Tap Pre-Start & 4-Group Collapsible Settings:** Before recording, start in 1 tap with a compact remembered **Discipline & Gear** pill that opens a quick picker sheet on demand. Settings are organized into **4 clean collapsible groups** (*Map & Display*, *Tracking, Watch & Safety*, *Backup, Offline & Integrations*, *App, Updates & Support*).
 - **OpenFreeMap Winter Vector Basemaps:** Custom `WINTER_LIGHT` (`#EEF3F8`) and `WINTER_DARK` (`#0B1018`) vector styles with summit elevations and 3D alpine buildings.
 - **Satellite & Classic OSM:** Esri World Imagery (`SATELLITE`) and standard OpenStreetMap (`STANDARD_OSM`) fallbacks.
-- **3D Relief & Pitch Toggle:** Native AWS Terrain Tiles (`Mapzen Terrarium`) `raster-dem` hillshade relief with 1-tap `2D / 3D` (`0° ↔ 52°`) tilt toggle and 2-finger rotate/pitch gestures.
+- **3D Relief & Pitch Toggle:** Native AWS Terrain Tiles (`Mapzen Terrarium`) `raster-dem` hillshade relief with `2D / 3D` (`0° ↔ 52°`) tilt toggle inside **Map Layers** and 2-finger rotate/pitch gestures.
 - **Ski Pistes & Lifts:**
   - Zero-backend default: **OpenSnowMap Pistes** (automatic **Waymarked Trails** fallback) + interactive local Overpass OSM GeoJSON (`OsmAreaCache`) carrying full piste names (`name` / `piste:name` + parent `route=piste` relations) and Tap-to-Inspect.
   - Optional self-hosted `OpenSkiData` **PMTiles v3** HTTP `Range` vector layer (`SKI_PMTILES_URL`) with 64 MB disk LRU cache.
@@ -49,4 +51,4 @@ Track how much of a resort you have skied this season or all-time (e.g., *"Jasn�
   6. **Built-in Czech Live Feeds** (11 resorts: **SkiResort Černá hora – Pec** 5-area OpenAPI 3.1 JSON Data Hub with **Priority 0 deterministic OSM Way ID matching (`externalIds.osm[]`)**, **Špindlerův Mlýn** & **Ski Ještěd** TMR Live, plus **Klínovec**, **Dolní Morava**, **Skiareál Lipno**, **Tanvaldský Špičák**, and **Ski Bílá** — see [Czechia Live Pack](Czechia-Live-Pack)).
   7. **OSM Operational Tags** (`piste:status`, `aerialway:status`, `disused:*`) from local OSM cache.
   8. **Honest Fallback + Wind Advisory:** When no operator feed covers a resort, PisteLab never fabricates status — it clearly informs you and shows a live Open-Meteo summit wind-hold risk advisory (`>= 18 m/s`).
-  - `ResortLiveStatusSheet` includes locale-prioritized **`All / SK / CZ / AT / DE / CH / IT`** country filter chips auto-seeded to the active resort's country for 1-tap switching across all 113 built-in feeds.
+  - **Instant 114-Resort Search, Pinned Favorites & Recently Viewed (`v0.22.0`):** Both `ResortLiveStatusSheet` and **Snow Forecast** feature instant search across all 114 built-in SK+CZ+AT+DE+CH+IT resorts, with **Pinned Favorites** and **Recently Viewed** resorts always shown first alongside locale-prioritized **`All / SK / CZ / AT / DE / CH / IT`** country filter chips.
