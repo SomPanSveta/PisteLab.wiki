@@ -8,7 +8,7 @@ Introduced in **`v0.17.0`**, the **Austria Live Pack** expands PisteLab into a u
 
 ## 1. 24 Built-In Austrian Resorts — All 24 with Live Lift & Slope Feeds
 
-PisteLab includes **24 built-in zero-config Austrian resort presets** unified with Slovakia (9) and Czechia (12) under `RegionalResortCatalog` (**45 regional presets**, **39 built-in live feeds**) with locale-prioritized **`All / SK / CZ / AT`** filter chips in **Snow Forecast**, **Resort Explorer**, and the **Live Status Bottom Sheet** (auto-seeded to the active resort's country).
+PisteLab includes **24 built-in zero-config Austrian resort presets** unified with Slovakia (15) and Czechia (12) under `RegionalResortCatalog` (**51 regional presets**, **49 built-in live feeds**) with locale-prioritized **`All / SK / CZ / AT`** filter chips in **Snow Forecast**, **Resort Explorer**, and the **Live Status Bottom Sheet** (auto-seeded to the active resort's country).
 
 All feeds feature a 10-minute memory + atomic disk cache with offline stale-cache fallback and non-poisoning retry behavior, plus German `ß -> ss` normalization and German lift/piste keyword matching (`LiveStatusFeatureMatcher`):
 

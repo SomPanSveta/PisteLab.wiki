@@ -69,7 +69,7 @@ PisteLab parses official daily **Horská služba ČR** bulletins published via *
 
 ## 4. 12 Built-In Czech Resort Presets (`All / SK / CZ / AT` Filter) & Live Webcams
 
-Unified with the 9 Slovak and 24 Austrian presets under `RegionalResortCatalog` with OLED **`All / SK / CZ / AT`** country filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status** (locale-prioritized ordering puts CZ resorts first in `cs`, AT first in `de`, and SK first in `sk`):
+Unified with the 15 Slovak and 24 Austrian presets under `RegionalResortCatalog` with OLED **`All / SK / CZ / AT`** country filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status** (locale-prioritized ordering puts CZ resorts first in `cs`, AT first in `de`, and SK first in `sk`):
 
 | # | Resort Preset | Mountain Range | Base – Summit | Built-In Live Feed | Avalanche Region |
 | :---: | :--- | :--- | :---: | :--- | :---: |

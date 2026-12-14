@@ -1,66 +1,116 @@
-# Slovakia Live Pack (`v0.15.0`)
+# Slovakia Live Pack (`v0.15.0` → `v0.17.0`)
 
-Introduced in **`v0.15.0`** (and unified with the **`v0.16.0` [Czechia Live Pack](Czechia-Live-Pack)** and **`v0.17.0` [Austria Live Pack](Austria-Live-Pack)** under `All / SK / CZ / AT` regional filter chips), the **Slovakia Live Pack** delivers real-time operational data, official mountain weather station measurements, daily avalanche bulletins, resort presets, and live webcams tailored for Slovak ski resorts — **100% free and zero API keys required**.
+Introduced in **`v0.15.0`** and expanded in **`v0.17.0`** (`Slovakia Live Pack v2`), unified alongside the **[Czechia Live Pack](Czechia-Live-Pack)** and **[Austria Live Pack](Austria-Live-Pack)** under `All / SK / CZ / AT` regional filter chips (**51 presets / 49 live feeds**), the **Slovakia Live Pack** delivers **15 built-in Slovak ski resort presets**, **14 live lift/slope/snow operational feeds**, **20 verified SHMÚ 1-minute weather stations**, official daily **HZS** avalanche bulletins (`SK-01`..`SK-08`), and **36 verified live HTTPS JPEG webcams** — **100% free and zero API keys required**.
 
 ---
 
-## 1. Live TMR Lifts, Slopes, Snow Depth & Wait Times
+## 1. 14 Built-In Live Slovak Lift, Slope & Snow Feeds
 
-PisteLab includes built-in live feeds for the 4 Slovak TMR resorts:
+PisteLab includes **14 built-in zero-config Slovak live resort feeds** backed by a 10-minute memory + atomic disk cache with offline stale-cache fallback and non-poisoning retry behavior:
+
+### A. TMR Live Feeds (4 Resorts)
 - **Jasná – Nízke Tatry** (`laravel.jasna.sk/api/jasna/lanovky` & `snehove-zjazdovky`)
 - **Tatranská Lomnica** (`laravel.vt.sk/api/vt/lanovky` & `snehove-zjazdovky`, section-filtered)
 - **Štrbské Pleso** (`laravel.vt.sk/api/vt/lanovky` & `snehove-zjazdovky`, section-filtered)
 - **Starý Smokovec – Hrebienok** (`laravel.vt.sk/api/vt/lanovky` & `snehove-zjazdovky`, section-filtered)
 
+### B. Slovak Resort HTML & JSON Feeds (10 Resorts via `SlovakHtmlResortStatusParser`)
+Pure-Kotlin parser (`BuiltInLiveFeedTarget.SlovakHtmlResort`) with parallel optional `snowUrl`/`liftsUrl` fetching and dual-endpoint partial-failure resilience:
+- **Donovaly** (`parksnow.sk/files/getSlopes.php` & `getCables.php` live JSON)
+- **Roháče – Spálená** (`rohacespalena.sk` slopes/lifts + snow depth)
+- **Bachledka** (`bachledka.sk/zjazdovky-a-trate`)
+- **Kubínska hoľa** (`kubinska.sk/stredisko/trate-a-zjazdovky/` & `/lanovky/`)
+- **Snowparadise Veľká Rača** (`snowparadise.sk/zima/lyzovanie/lanovky-a-zjazdovky/`)
+- **Malinô Brdo – Ružomberok** (`skipark.sk/stredisko/skipark/zjazdovky/` + `/` snow depth)
+- **Winter Park Martinky** (`martinky.com`)
+- **Orava Snow** (`oravasnow.sk/lanovky-a-zjazdovky/`)
+- **Snowland Valčianska dolina** (`snowland.sk/zoznam-vlekov-a-zjazdoviek/`)
+- **Ski Telgárt** (`telgartresort.sk/zjazdovky-a-vleky`)
+- *(Note: **Vrátna** is included as a built-in preset with Open-Meteo snow forecast, SHMÚ stations, and HZS avalanche coverage; its upstream web page comments out live counts and omits per-facility rows, so it remains preset-only rather than scraping broken data.)*
+
 **What is displayed:**
-- **Per Lift:** Live operational status (*Open* / *Closed* / *Wind Hold*), reported **queue wait time** when published, lift type, elevation, length, and hourly capacity.
-- **Per Slope:** Live *Open* / *Closed* status, **snow depth on that exact piste** (`cm` or `in`), **snow condition grade** (*Very good*, *Good*, *Limited*, *Unsuitable*), difficulty, length, and start/finish elevations.
-- **Where it appears:**
-  - Directly on the **MapLibre live status overlay** (auto-loads when panning over a Slovak TMR resort, with anti-leakage coordinate guards so nearby resorts never contaminate each other).
-  - Inside **Tap-to-Inspect** (`InspectedLiveStatusCard`) when tapping any lift or piste on the map.
-  - Inside **Live Status Sheet** (`ResortLiveStatusSheet`) with 1-tap Slovak TMR switcher chips, Open Lifts/Pistes/Snow summary tiles, and compact SHMÚ/HZS badges.
-- **Caching & Resilience:** 10-minute memory + atomic disk cache (`status_tmr_<key>`) with offline stale-cache fallback and non-poisoning retry behavior on transient outages.
+- **Per Lift:** Live operational status (*Open* / *Closed* / *Wind Hold*), reported **queue wait time** (TMR) when published, lift type, elevation, length, and hourly capacity.
+- **Per Slope:** Live *Open* / *Closed* status, **snow depth** (`cm` or `in`, converted from SI meters), **snow condition grade** (*Very good*, *Good*, *Limited*, *Unsuitable*), difficulty, length, and elevations.
+- **Where it appears:** MapLibre **live status overlay** (with anti-leakage coordinate guards), **Tap-to-Inspect** (`InspectedLiveStatusCard`), and **Live Status Sheet** (`ResortLiveStatusSheet`).
 
 ---
 
-## 2. Live SHMÚ High-Mountain Weather Stations (Open Data)
+## 2. 20 Live SHMÚ High-Mountain & Valley Weather Stations (Open Data)
 
-Unlike forecast models, PisteLab fetches **real measured 1-minute observations** from official **SHMÚ Open Data** (`https://opendata.shmu.sk/meteorology/climate/now/data/`):
+Unlike forecast models, PisteLab fetches **real measured 1-minute observations** from official **SHMÚ Open Data** (`https://opendata.shmu.sk/meteorology/climate/now/data/` — all 20 stations read from a single 1-minute JSON feed with zero extra HTTP requests):
 
-| Resort Coverage | SHMÚ Station (`ind_kli`) | Elevation | Live Measured Telemetry |
-| :--- | :--- | :---: | :--- |
-| **Jasná – Nízke Tatry** | **Chopok** (`11916`) | 2,005 m | Live temp, average & gust wind + compass direction (wind-hold risk highlight `>= 18 m/s`), pressure (`hPa`), humidity |
-| **Tatranská Lomnica** | **Lomnický štít** (`11930`) & **Skalnaté pleso** (`11931`) | 2,635 m / 1,778 m | Live temp, ridge wind/gusts, **measured snow depth**, pressure |
-| **Štrbské Pleso** | **Štrbské Pleso** (`11933`) | 1,322 m | Live temp, wind/gusts, **measured snow depth**, **visibility (`m`/`km`/`mi`)** for fog detection, pressure |
-| **Regional Surroundings** | **Poprad – Tatry** (`11934`), **Liesek** (`11918`), **Oravská Lesná** (`11868`), **Telgárt** (`11938`) | 692 – 901 m | Valley & Orava/Tatry reference observations |
+| # | SHMÚ Station (`ind_kli`) | Elevation | Primary Resort / Range Coverage |
+| :---: | :--- | :---: | :--- |
+| 1 | **Lomnický štít** (`11930`) | 2,635 m | High Tatras East (`SK-01`) |
+| 2 | **Chopok** (`11916`) | 2,005 m | Jasná / Low Tatras (`SK-04`/`SK-05`) |
+| 3 | **Skalnaté pleso** (`11931`) | 1,778 m | Tatranská Lomnica (`SK-01`) |
+| 4 | **Štrbské Pleso** (`11933`) | 1,322 m | Štrbské Pleso (`SK-02`) |
+| 5 | **Kojšovská hoľa** (`11958`) | 1,245 m | Volovské vrchy / East Slovakia |
+| 6 | **Tatranská Javorina** (`11936`) | 1,017 m | Belianske Tatras / Bachledka (`SK-01`) |
+| 7 | **Podbanské** (`11876`) | 972 m | High / Western Tatras (`SK-02`/`SK-03`) |
+| 8 | **Donovaly** (`11894`) | 965 m | Donovaly / Veľká Fatra (`SK-06`) |
+| 9 | **Telgárt** (`11938`) | 901 m | Ski Telgárt / Kráľova hoľa (`SK-04`) |
+| 10 | **Tatranská Lomnica** (`11935`) | 835 m | High Tatras East valley (`SK-01`) |
+| 11 | **Oravice** (`11919`) | 802 m | Roháče – Spálená / Západné Tatry (`SK-03`) |
+| 12 | **Oravská Lesná** (`11868`) | 780 m | Orava Snow / Orava (`SK-07`) |
+| 13 | **Poprad – Tatry** (`11934`) | 694 m | Poprad Basin (`SK-01`) |
+| 14 | **Liesek** (`11918`) | 692 m | Orava / Západné Tatry (`SK-03`) |
+| 15 | **Liptovská Osada** (`11908`) | 618 m | Donovaly / Malinô Brdo (`SK-06`) |
+| 16 | **Oravský Podzámok** (`11892`) | 530 m | Kubínska hoľa (`SK-07`) |
+| 17 | **Ružomberok – Štiavnička** (`11872`) | 507 m | Malinô Brdo – Ružomberok (`SK-06`) |
+| 18 | **Žabokreky pri Martine** (`11893`) | 427 m | Martinky / Valčianska dolina (`SK-08`) |
+| 19 | **Čadca** (`11866`) | 420 m | Snowparadise Veľká Rača / Kysuce (`SK-07`) |
+| 20 | **Žilina** (`11865`) | 358 m | Vrátna / Malá Fatra (`SK-07`) |
 
-Includes automatic midnight CET folder rollover fallback and a 5-minute memory/disk cache with offline stale display.
+Includes live temperature, wind speed & gusts (wind-hold risk highlight `>= 18 m/s`), compass direction, pressure (`hPa`), humidity, snow depth, visibility, automatic midnight CET folder rollover fallback, and a 5-minute memory/disk cache with offline stale display.
 
 ---
 
 ## 3. Official Daily HZS Avalanche Bulletin (`laviny.sk`)
 
-PisteLab parses the official daily **HZS / Stredisko lavínovej prevencie** EAWS CAAML XML feed (`https://static.laviny.sk/bulletins/latest/sk.xml` for `sk`/`cs` and `en.xml` for other locales, honoring Per-App Language):
+PisteLab parses the official daily **HZS / Stredisko lavínovej prevencie** EAWS CAAML v5 XML feed (`https://static.laviny.sk/bulletins/latest/sk.xml` for `sk`/`cs` and `en.xml` for other locales, honoring Per-App Language):
 - Covers all **8 official Slovak EAWS regions (`SK-01`..`SK-08`)**: High Tatras East/West, Western Tatras, Low Tatras East/West, Veľká Fatra, and Krivánska & Lúčanská Malá Fatra.
 - Displays **EAWS danger level shields (`1–5`)** split by elevation band, **avalanche problem chips** (wind slab, new snow, persistent weak layers, wet snow, gliding snow), a custom Canvas **8-sector Aspect Compass Rose**, danger trend, expandable official HZS commentary, and a direct `laviny.sk` link (1-hour offline disk cache).
 
 ---
 
-## 4. 9 Built-In Slovak Resort Presets & 14 Live Webcams
+## 4. 15 Built-In Slovak Resort Presets & 36 Verified Live Webcams
 
-- **9 1-Tap Presets** (`SlovakResortCatalog`, unified with 12 Czech and 24 Austrian presets in `RegionalResortCatalog` with **`All / SK / CZ / AT`** filter chips) surfaced in **Snow Forecast**, local offline search, and **Resort Explorer** with verified summit/base coordinates & elevations:
-  1. **Jasná – Nízke Tatry** (2,004 m / 943 m)
-  2. **Tatranská Lomnica** (2,190 m / 888 m)
-  3. **Štrbské Pleso** (1,825 m / 1,378 m)
-  4. **Starý Smokovec – Hrebienok** (1,285 m / 1,010 m)
-  5. **Donovaly** (1,361 m / 914 m)
-  6. **Roháče – Spálená** (1,490 m / 1,030 m)
-  7. **Bachledka** (1,160 m / 820 m)
-  8. **Kubínska hoľa** (1,396 m / 720 m)
-  9. **Vrátna** (1,520 m / 600 m)
-- **14 Live Resort Webcams** with 5-minute cached JPEG thumbnail previews + 1-tap Chrome Custom Tabs launch:
-  - **Jasná:** Chopok (2,024 m), Priehyba (1,342 m), Biela Púť (1,117 m), Kosodrevina (1,488 m), Luková (1,670 m)
-  - **Vysoké Tatry:** Lomnické sedlo (2,190 m), Skalnaté pleso (1,751 m), Lomnický štít (2,634 m), Štart (1,173 m), Tatranská Lomnica (904 m), Solisko (1,814 m), Štrbské Pleso (1,386 m), Hrebienok (1,285 m), Starý Smokovec (1,010 m)
+### Complete 15-Resort Slovak Catalog
+
+Unified with 12 Czech and 24 Austrian presets under `RegionalResortCatalog` (**51 presets**, **49 live feeds**) with **`All / SK / CZ / AT`** filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status**:
+
+| # | Resort Preset | Mountain Range | Base – Summit | Built-In Live Feed | Primary SHMÚ IDs | HZS Region |
+| :---: | :--- | :--- | :---: | :--- | :---: | :---: |
+| 1 | **Jasná – Nízke Tatry** | Nízke Tatry | 943 – 2,004 m | TMR Live (`jasna.sk`) | `11916, 11938` | `SK-05` |
+| 2 | **Tatranská Lomnica** | Vysoké Tatry | 888 – 2,190 m | TMR Live (`vt.sk`) | `11931, 11930, 11934` | `SK-01` |
+| 3 | **Štrbské Pleso** | Vysoké Tatry | 1,378 – 1,825 m | TMR Live (`vt.sk`) | `11933, 11931, 11930` | `SK-02` |
+| 4 | **Starý Smokovec – Hrebienok** | Vysoké Tatry | 1,010 – 1,285 m | TMR Live (`vt.sk`) | `11931, 11933, 11934` | `SK-01` |
+| 5 | **Donovaly** | Veľká Fatra / Nízke Tatry | 914 – 1,361 m | `parksnow.sk` Live JSON | `11894, 11908` | `SK-06` |
+| 6 | **Roháče – Spálená** | Západné Tatry | 1,030 – 1,490 m | HTML (`rohacespalena.sk`) | `11919, 11918` | `SK-03` |
+| 7 | **Bachledka** | Spišská Magura / Belianske Tatry | 820 – 1,160 m | HTML (`bachledka.sk`) | `11936, 11935` | `SK-01` |
+| 8 | **Kubínska hoľa** | Oravská Magura | 720 – 1,396 m | HTML (`kubinska.sk`) | `11892, 11868` | `SK-07` |
+| 9 | **Vrátna** | Malá Fatra | 600 – 1,520 m | *(Preset-only: Forecast + SHMÚ + HZS)* | `11865, 11868` | `SK-07` |
+| 10 | **Snowparadise Veľká Rača** | Kysucké Beskydy | 630 – 1,048 m | HTML (`snowparadise.sk`) | `11866, 11868` | `SK-07` |
+| 11 | **Malinô Brdo – Ružomberok** | Veľká Fatra | 535 – 1,209 m | HTML (`skipark.sk`) | `11872, 11908` | `SK-06` |
+| 12 | **Winter Park Martinky** | Lúčanská Malá Fatra | 1,150 – 1,456 m | HTML (`martinky.com`) | `11893, 11865` | `SK-08` |
+| 13 | **Orava Snow** | Oravská Magura | 780 – 955 m | HTML (`oravasnow.sk`) | `11868, 11892` | `SK-07` |
+| 14 | **Snowland Valčianska dolina** | Lúčanská Malá Fatra | 510 – 830 m | HTML (`snowland.sk`) | `11893, 11872` | `SK-08` |
+| 15 | **Ski Telgárt** | Nízke Tatry / Muránska planina | 940 – 1,300 m | HTML (`telgartresort.sk`) | `11938, 11916` | `SK-04` |
+
+### 36 Verified Live Slovak Webcams (5-Min JPEG Cache + Chrome Custom Tabs)
+
+- **Jasná (5):** Chopok (2,024 m), Priehyba (1,342 m), Biela Púť (1,117 m), Kosodrevina (1,488 m), Luková (1,670 m)
+- **Tatranská Lomnica (5):** Lomnické sedlo (2,190 m), Skalnaté pleso (1,751 m), Lomnický štít (2,634 m), Štart (1,173 m), Tatranská Lomnica (904 m)
+- **Štrbské Pleso (2):** Solisko (1,814 m), Štrbské Pleso (1,386 m)
+- **Starý Smokovec (2):** Hrebienok (1,285 m), Starý Smokovec (1,010 m)
+- **Donovaly (4):** Záhradište – Buly Expres (960 m, IPCamLive), Záhradište – Vrcholovka (1,060 m, IPCamLive), Nová Hoľa – Panoráma (1,361 m, Feratel), Záhradište – Panoráma (914 m, Feratel)
+- **Bachledka (4):** Bachledova dolina (820 m), Malá Franková – Furmanec (850 m), Jezersko (800 m), Spišská Magura – Chodník (1,160 m)
+- **Malinô Brdo – Ružomberok (6):** Sedačka (1,209 m), Vlek panoráma (1,128 m), Vleky (926 m), Malinô Brdo (926 m), Hotel Malina (926 m), Hrabovo kabínka dojazd (560 m)
+- **Winter Park Martinky (5):** Sedačková lanovka – hore (1,440 m), Svah zjazdovka 2 a 3 (1,340 m), Sedačková lanovka – dole (1,150 m), Après-ski bar zjazdovka 3 (1,245 m), Chata Dvojka zjazdovka 2 (1,310 m)
+- **Ski Telgárt (3):** Tresník I. / Kráľova hoľa (1,280 m), Tresník I. – pohľad nahor (1,010 m), Stodolisko (940 m)
+
+*(Resorts relying exclusively on JS video SDKs or HLS streams without direct verified HTTPS JPEG snapshots — Roháče, Kubínska hoľa, Veľká Rača, Orava Snow, Valčianska, Vrátna — intentionally omit broken camera thumbnails rather than showing dead previews.)*
 
 ---
 
