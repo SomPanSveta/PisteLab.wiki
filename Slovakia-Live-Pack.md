@@ -1,12 +1,12 @@
-# Slovakia Live Pack (`v0.15.0` → `v0.17.0`)
+# Slovakia Live & Pro Pack (`v0.15.0` → `v0.21.0`)
 
-Introduced in **`v0.15.0`** and expanded in **`v0.17.0`** (`Slovakia Live Pack v2`), unified alongside the **[Czechia Live Pack](Czechia-Live-Pack)**, **[Austria Live Pack](Austria-Live-Pack)**, and **[Germany Live Pack](Germany-Live-Pack)** under `All / SK / CZ / AT / DE` regional filter chips (**69 presets / 67 live feeds**), the **Slovakia Live Pack** delivers **15 built-in Slovak ski resort presets**, **14 live lift/slope/snow operational feeds**, **20 verified SHMÚ 1-minute weather stations**, official daily **HZS** avalanche bulletins (`SK-01`..`SK-08`), and **36 verified live HTTPS JPEG webcams** — **100% free and zero API keys required**.
+Introduced in **`v0.15.0`**, expanded in **`v0.17.0`**, and upgraded to **100% live Slovakia coverage** in **`v0.21.0`** (`Slovakia Pro Pack`), unified alongside the **[Czechia Live Pack](Czechia-Live-Pack)**, **[Austria Live Pack](Austria-Live-Pack)**, **[Germany Live Pack](Germany-Live-Pack)**, **[Switzerland Live Pack](Switzerland-Live-Pack)**, and **[Italy Live Pack](Italy-Live-Pack)** under `All / SK / CZ / AT / DE / CH / IT` regional filter chips (**114 presets / 113 live feeds / 200+ verified webcams**), the **Slovakia Live & Pro Pack** delivers **15/15 (100%) live Slovak ski resort feeds**, **20 verified SHMÚ 1-minute weather stations**, **official 1st–3rd degree SHMÚ district weather warnings**, an **animated live precipitation radar overlay (`RainViewer`)**, **color-coded lift queue wait badges on the map**, the **Chopok North ↔ South Link Guard & Last-Lift Alert (Phone & Wear OS)**, official daily **HZS** avalanche bulletins (`SK-01`..`SK-08`), and **36 verified live HTTPS JPEG webcams** — **100% free and zero API keys required**.
 
 ---
 
-## 1. 14 Built-In Live Slovak Lift, Slope & Snow Feeds
+## 1. 15/15 (100%) Built-In Live Slovak Lift, Slope & Snow Feeds
 
-PisteLab includes **14 built-in zero-config Slovak live resort feeds** backed by a 10-minute memory + atomic disk cache with offline stale-cache fallback and non-poisoning retry behavior:
+PisteLab includes **15/15 built-in zero-config Slovak live resort feeds** backed by a 10-minute memory + atomic disk cache with offline stale-cache fallback and non-poisoning retry behavior:
 
 ### A. TMR Live Feeds (4 Resorts)
 - **Jasná – Nízke Tatry** (`laravel.jasna.sk/api/jasna/lanovky` & `snehove-zjazdovky`)
@@ -26,10 +26,13 @@ Pure-Kotlin parser (`BuiltInLiveFeedTarget.SlovakHtmlResort`) with parallel opti
 - **Orava Snow** (`oravasnow.sk/lanovky-a-zjazdovky/`)
 - **Snowland Valčianska dolina** (`snowland.sk/zoznam-vlekov-a-zjazdoviek/`)
 - **Ski Telgárt** (`telgartresort.sk/zjazdovky-a-vleky`)
-- *(Note: **Vrátna** is included as a built-in preset with Open-Meteo snow forecast, SHMÚ stations, and HZS avalanche coverage; its upstream web page comments out live counts and omits per-facility rows, so it remains preset-only rather than scraping broken data.)*
+
+### C. Vrátna Malá Fatra 3-Sector Live Feed (`holidayinfo.sk`, added in `v0.21.0`)
+- **Vrátna Free Time Zone (Malá Fatra):** Live 3-sector lift, slope & snow depth feed spanning **Paseky**, **Chleb**, and **Poludňový Grúň** via `holidayinfo.sk`, bringing Slovakia to **15/15 (100%) live resorts**.
 
 **What is displayed:**
 - **Per Lift:** Live operational status (*Open* / *Closed* / *Wind Hold*), reported **queue wait time** (TMR) when published, lift type, elevation, length, and hourly capacity.
+- **Live Queue Wait Badges on Map & Fastest Lift Tip (`v0.21.0`):** Color-coded wait-time pills (`0–5m` green, `6–15m` amber, `15m+` red) rendered directly at lift bottom stations on the ski map (Jasná, Tatranská Lomnica, Štrbské Pleso, Starý Smokovec, etc.), paired with a live **"Fastest nearby lift"** recommendation.
 - **Per Slope:** Live *Open* / *Closed* status, **snow depth** (`cm` or `in`, converted from SI meters), **snow condition grade** (*Very good*, *Good*, *Limited*, *Unsuitable*), difficulty, length, and elevations.
 - **Where it appears:** MapLibre **live status overlay** (with anti-leakage coordinate guards), **Tap-to-Inspect** (`InspectedLiveStatusCard`), and **Live Status Sheet** (`ResortLiveStatusSheet`).
 
@@ -64,6 +67,22 @@ Unlike forecast models, PisteLab fetches **real measured 1-minute observations**
 
 Includes live temperature, wind speed & gusts (wind-hold risk highlight `>= 18 m/s`), compass direction, pressure (`hPa`), humidity, snow depth, visibility, automatic midnight CET folder rollover fallback, and a 5-minute memory/disk cache with offline stale display.
 
+### Official SHMÚ District Weather Warnings & Animated Precipitation Radar (`v0.21.0`)
+- **SHMÚ District Weather Warnings (1st–3rd Degree):** Official SHMÚ meteorological warnings (mountain wind, snow/ice, snow drifts, low temperatures) mapped to all **15 Slovak ski resorts** with clear severity badges and validity windows.
+- **Animated Live Precipitation Radar (`RainViewer`):** Toggleable live precipitation radar overlay directly on the ski map with **Play/Pause** animation and an interactive **timeline scrubber** to track approaching snow showers and fronts in real time.
+
+---
+
+## 2B. Chopok North ↔ South Link Guard & Last-Lift Alert (`v0.21.0`)
+
+Designed specifically for **Jasná – Nízke Tatry** where getting stranded on the opposite side of Chopok means a ~90-minute road detour:
+- **Automatic Start-Side Detection:** Detects whether your ski session started on **Chopok North** or **Chopok South**.
+- **Proactive Multi-Trigger Alerts:** Monitors your live position and alerts you if you are on the **opposite side** when:
+  1. The return crossing link (**`A1`** / **`A2`**) goes on **wind hold** or **closes**,
+  2. Measured **Chopok ridge wind** exceeds the safety threshold, or
+  3. The **last return lift (`15:30`)** is within **45 minutes**.
+- **Phone & Wear OS Haptics:** Fires a high-contrast alert banner with **tactile haptic vibration** on both your Android phone and connected **Wear OS** watch so you feel it through ski gloves.
+
 ---
 
 ## 3. Official Daily HZS Avalanche Bulletin (`laviny.sk`)
@@ -78,7 +97,7 @@ PisteLab parses the official daily **HZS / Stredisko lavínovej prevencie** EAWS
 
 ### Complete 15-Resort Slovak Catalog
 
-Unified with 12 Czech, 24 Austrian, and 18 German presets under `RegionalResortCatalog` (**69 presets**, **67 live feeds**) with **`All / SK / CZ / AT / DE`** filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status**:
+Unified with 12 Czech, 24 Austrian, 18 German, 20 Swiss, and 25 Italian presets under `RegionalResortCatalog` (**114 presets**, **113 live feeds**) with **`All / SK / CZ / AT / DE / CH / IT`** filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status**:
 
 | # | Resort Preset | Mountain Range | Base – Summit | Built-In Live Feed | Primary SHMÚ IDs | HZS Region |
 | :---: | :--- | :--- | :---: | :--- | :---: | :---: |
@@ -90,7 +109,7 @@ Unified with 12 Czech, 24 Austrian, and 18 German presets under `RegionalResortC
 | 6 | **Roháče – Spálená** | Západné Tatry | 1,030 – 1,490 m | HTML (`rohacespalena.sk`) | `11919, 11918` | `SK-03` |
 | 7 | **Bachledka** | Spišská Magura / Belianske Tatry | 820 – 1,160 m | HTML (`bachledka.sk`) | `11936, 11935` | `SK-01` |
 | 8 | **Kubínska hoľa** | Oravská Magura | 720 – 1,396 m | HTML (`kubinska.sk`) | `11892, 11868` | `SK-07` |
-| 9 | **Vrátna** | Malá Fatra | 600 – 1,520 m | *(Preset-only: Forecast + SHMÚ + HZS)* | `11865, 11868` | `SK-07` |
+| 9 | **Vrátna** | Malá Fatra | 600 – 1,520 m | `holidayinfo.sk` 3-Sector Live (Paseky, Chleb, Poludňový Grúň) | `11865, 11868` | `SK-07` |
 | 10 | **Snowparadise Veľká Rača** | Kysucké Beskydy | 630 – 1,048 m | HTML (`snowparadise.sk`) | `11866, 11868` | `SK-07` |
 | 11 | **Malinô Brdo – Ružomberok** | Veľká Fatra | 535 – 1,209 m | HTML (`skipark.sk`) | `11872, 11908` | `SK-06` |
 | 12 | **Winter Park Martinky** | Lúčanská Malá Fatra | 1,150 – 1,456 m | HTML (`martinky.com`) | `11893, 11865` | `SK-08` |

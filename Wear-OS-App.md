@@ -30,6 +30,7 @@ When recording on your phone:
 - **Live Telemetry Mirror:** Displays live speed, active piste/lift name from phone OSM HUD, activity state badge, vertical drop, runs, max speed, and heart rate synced over `/pistelab/live_state`.
 - **Glove-Friendly Remote Controls:** Start, Pause, Resume, and tap-to-confirm Stop your phone session directly from your wrist (`/pistelab/cmd`).
 - **Automatic Wrist Heart-Rate Fallback:** Streams optical watch HR (`/pistelab/hr`, `30–240 BPM`) into your phone trackpoints, 5 HR zones, and Health Connect whenever no BLE chest strap is connected.
+- **Chopok North ↔ South Link Guard & Last-Lift Haptic Alerts (`v0.21.0`):** When skiing in Jasná, if you are on the opposite side of Chopok from where you started and the return crossing link (`A1`/`A2`) goes on wind hold/closes, Chopok ridge wind exceeds threshold, or the last return lift (`15:30`) is within 45 minutes, your Wear OS watch delivers an immediate alert with tactile haptic vibration right on your wrist.
 - **Glanceable ProtoLayout Tile (`PisteLabWearTileService`):** Swipe to the PisteLab Tile for instant live stats and 1-tap launch.
 
 > **Non-GMS Phone Safety:** All Wearable Data Layer calls on the phone (`WearDataLayerBridge`) are defensively guarded via `GoogleApiAvailability` so de-Googled / LineageOS / microG phones never crash.
