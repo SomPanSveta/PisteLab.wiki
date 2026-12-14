@@ -20,8 +20,8 @@ Tap the **GPS status pill** in the top-right corner of the **Track** screen (wor
 ---
 
 ## 4. Why does Live Status show "Live operator feed unavailable" for some resorts?
-- **87 SK + CZ + AT + DE + CH resorts** work **out of the box** with zero setup via built-in live feeds (**14 Slovak** resorts via TMR + `SlovakHtmlResortStatusParser`, **11 Czech** resorts via SkiResort Data Hub v2 + TMR + `CzechHtmlResortStatusParser`, **24 Austrian** resorts via Intermaps Live + TMR AT, **18 German** resorts via Intermaps Live + `GermanHtmlResortStatusParser`, and **20 Swiss** resorts via Intermaps Live + `SwissNativeResortStatusParser`).
-- Outside those 87 covered resorts (or for preset-only resorts like Vrátna / Kouty nad Desnou whose upstream pages do not expose per-facility status), there is no single free global API for all commercial ski operators. PisteLab never fabricates fake open/closed states — instead it falls back transparently to cached OSM operational tags + an Open-Meteo summit wind-hold risk advisory, and lets power users configure any **custom Liftie / open resort JSON URL** under **Settings → Live Resort Status Feed**.
+- **112 SK + CZ + AT + DE + CH + IT resorts** work **out of the box** with zero setup via built-in live feeds (**14 Slovak** resorts via TMR + `SlovakHtmlResortStatusParser`, **11 Czech** resorts via SkiResort Data Hub v2 + TMR + `CzechHtmlResortStatusParser`, **24 Austrian** resorts via Intermaps Live + TMR AT, **18 German** resorts via Intermaps Live + `GermanHtmlResortStatusParser`, **20 Swiss** resorts via Intermaps Live + `SwissNativeResortStatusParser`, and **25 Italian** resorts via Intermaps Live + Open Data Hub South Tyrol CC0 + `ItalianNativeResortStatusParser`).
+- Outside those 112 covered resorts (or for preset-only resorts like Vrátna / Kouty nad Desnou whose upstream pages do not expose per-facility status), there is no single free global API for all commercial ski operators. PisteLab never fabricates fake open/closed states — instead it falls back transparently to cached OSM operational tags + an Open-Meteo summit wind-hold risk advisory.
 
 ---
 

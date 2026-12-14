@@ -1,4 +1,4 @@
-### PisteLab Wiki (`v0.19.0`)
+### PisteLab Wiki (`v0.20.0`)
 
 - [Home](Home)
 - [Installation & Updates](Installation-and-Updates)
@@ -8,6 +8,7 @@
 - [Austria Live Pack (Intermaps, TMR, GeoSphere, LWD & EAWS)](Austria-Live-Pack)
 - [Germany Live Pack (Intermaps, HTML, LWD Bayern, DWD & EAWS)](Germany-Live-Pack)
 - [Switzerland Live Pack (Intermaps, Native, SLF IMIS, MeteoSwiss & SLF EAWS)](Switzerland-Live-Pack)
+- [Italy Live Pack (Intermaps, ODH CC0, Native, 1,000+ Stations & Euregio/AINEVA EAWS)](Italy-Live-Pack)
 - [Maps, Offline Packs & Live Status](Maps-Offline-and-Live-Status)
 - [Cloud Backup, Import & Export](Cloud-Backup-Import-Export)
 - [Wear OS App (Companion & Standalone)](Wear-OS-App)
