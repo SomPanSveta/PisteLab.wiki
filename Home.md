@@ -1,1 +1,39 @@
-Welcome to the PisteLab wiki!
+# Welcome to the PisteLab Wiki
+
+[![Latest Release](https://img.shields.io/github/v/release/SomPanSveta/PisteLab?style=for-the-badge&label=Latest%20Release&color=00E5FF)](https://github.com/SomPanSveta/PisteLab/releases/latest)
+[![Total Downloads](https://img.shields.io/github/downloads/SomPanSveta/PisteLab/total?style=for-the-badge&label=Total%20Downloads&color=00C853)](https://github.com/SomPanSveta/PisteLab/releases)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/sompansveta)
+
+**PisteLab** is a native Android & Wear OS winter sports telemetry application built with Kotlin, Jetpack Compose, Material 3, Room, Hilt, and MapLibre Native. Designed for direct-sunlight readability on snow (**Snow Light** and pure `#000000` **OLED Dark** themes) and glove-friendly control in freezing temperatures, PisteLab runs **100% free, ad-free, account-free, and API-key-free out of the box**.
+
+- **Current Version:** `v0.15.0` (`versionCode = 36`)
+- **Official Website & 2-Step Install Guide:** [sompansveta.github.io/PisteLab](https://sompansveta.github.io/PisteLab/)
+- **Download Phone & Wear OS APKs:** [GitHub Releases](https://github.com/SomPanSveta/PisteLab/releases/latest)
+
+---
+
+## Wiki Contents
+
+| Page | What You Will Find |
+| :--- | :--- |
+| **[Installation & Updates](Installation-and-Updates)** | 2-step Android APK install, built-in 1-tap SHA-256 updater, Obtainium, IzzyOnDroid, and Wear OS watch installation |
+| **[Features & 6 Winter Disciplines](Features-and-Winter-Disciplines)** | Alpine, Snowboard, Telemark, Ski Tour, Cross-Country & Snowshoe profiles, Live Piste HUD, IMU turns, Ghost Compare, E2EE Groups, Replay/MP4, Health Connect, GPS Diagnostics |
+| **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)** | Built-in live lift/slope/snow/wait feeds (Jasná, Tatranská Lomnica, Štrbské Pleso, Starý Smokovec), SHMÚ live mountain weather stations, HZS `laviny.sk` avalanche bulletins, 9 SK resort presets & 14 live webcams |
+| **[Maps, Offline Packs & Live Status](Maps-Offline-and-Live-Status)** | API-key-free OpenFreeMap 2D/3D ski maps, AWS Terrarium relief, 1-tap offline resort packs, Resort Explorer Piste Completion %, and live open/closed map overlays |
+| **[Cloud Backup, Import & Export](Cloud-Backup-Import-Export)** | Automatic Cloud Backup (Google Drive SAF file, synced folder rotation, HTTPS WebDAV), lossless `.zip` backup, GPX 1.1 & binary `.fit` batch import/export, Strava Web & OAuth upload, CSV export |
+| **[Wear OS App (Companion & Standalone)](Wear-OS-App)** | Companion OLED HUD, wrist HR streaming, ProtoLayout Tile, and full **Standalone Watch GPS Recording** with automatic GZIP Data Layer phone sync |
+| **[Architecture & Telemetry Engine](Architecture-and-Telemetry-Engine)** | Clean Architecture + MVI, pure-Kotlin SI-unit `domain/`, Room DB `version = 1`, Physics Engine v2 (EGM96 + barometer + Terrarium DEM + 5-state segmentation) |
+| **[Localization, Units & SOS](Localization-and-Units)** | 10-language Per-App Language support, SI core vs. Metric/Imperial UI, EU/US/JP piste difficulty colors, dynamic TTS, and global offline Mountain Rescue SOS |
+| **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)** | OEM battery optimization (Xiaomi, Samsung, Huawei, OnePlus, vivo), Wear OS / Xiaomi Watch compatibility, GPS accuracy tips, and privacy guarantees |
+
+---
+
+## Visual Overview
+
+| Live Tracking & 2D/3D Ski Map | Session Overview & Day Efficiency | Top Pistes & Lifts |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/SomPanSveta/PisteLab/main/docs/screenshots/01-live-tracking-map.jpg" alt="Live Tracking and Ski Map" width="230" /> | <img src="https://raw.githubusercontent.com/SomPanSveta/PisteLab/main/docs/screenshots/02-session-overview-efficiency.jpg" alt="Session Overview and Efficiency" width="230" /> | <img src="https://raw.githubusercontent.com/SomPanSveta/PisteLab/main/docs/screenshots/03-top-pistes-and-lifts.jpg" alt="Top Pistes and Lifts" width="230" /> |
+
+| Run Detail & IMU Turn Technique | Ghost Run Comparison |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/SomPanSveta/PisteLab/main/docs/screenshots/04-run-detail-turn-technique.png" alt="Run Detail and Turn Technique" width="230" /> | <img src="https://raw.githubusercontent.com/SomPanSveta/PisteLab/main/docs/screenshots/05-ghost-run-comparison.png" alt="Ghost Run Comparison" width="230" /> |
