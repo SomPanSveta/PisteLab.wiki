@@ -2,13 +2,13 @@
 
 Introduced in **`v0.17.0`**, the **Austria Live Pack** expands PisteLab into a unified **`SK + CZ + AT` Regional Live Pack** delivering **24 built-in Austrian ski resorts — ALL 24 with live lift & slope operational feeds**, official **GeoSphere Austria TAWES** & **LWD Tirol** alpine weather/snow stations, **7-state Austrian EAWS / ALBINA** daily avalanche bulletins (141 micro-regions), and **35+ verified live Austrian webcams** — **100% free and zero API keys required**.
 
-> Looking for Slovak or Czech resorts? See the companion **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)** and **[Czechia Live Pack (Data Hub, TMR, ČHMÚ & HS ČR)](Czechia-Live-Pack)** pages.
+> Looking for Slovak, Czech, or German resorts? See the companion **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)**, **[Czechia Live Pack (Data Hub, TMR, ČHMÚ & HS ČR)](Czechia-Live-Pack)**, and **[Germany Live Pack (Intermaps, HTML, LWD Bayern, DWD & EAWS)](Germany-Live-Pack)** pages.
 
 ---
 
 ## 1. 24 Built-In Austrian Resorts — All 24 with Live Lift & Slope Feeds
 
-PisteLab includes **24 built-in zero-config Austrian resort presets** unified with Slovakia (15) and Czechia (12) under `RegionalResortCatalog` (**51 regional presets**, **49 built-in live feeds**) with locale-prioritized **`All / SK / CZ / AT`** filter chips in **Snow Forecast**, **Resort Explorer**, and the **Live Status Bottom Sheet** (auto-seeded to the active resort's country).
+PisteLab includes **24 built-in zero-config Austrian resort presets** unified with Slovakia (15), Czechia (12), and Germany (18) under `RegionalResortCatalog` (**69 regional presets**, **67 built-in live feeds**) with locale-prioritized **`All / SK / CZ / AT / DE`** filter chips in **Snow Forecast**, **Resort Explorer**, and the **Live Status Bottom Sheet** (auto-seeded to the active resort's country).
 
 All feeds feature a 10-minute memory + atomic disk cache with offline stale-cache fallback and non-poisoning retry behavior, plus German `ß -> ss` normalization and German lift/piste keyword matching (`LiveStatusFeatureMatcher`):
 

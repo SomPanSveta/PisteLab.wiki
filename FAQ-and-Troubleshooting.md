@@ -20,8 +20,8 @@ Tap the **GPS status pill** in the top-right corner of the **Track** screen (wor
 ---
 
 ## 4. Why does Live Status show "Live operator feed unavailable" for some resorts?
-- **49 SK + CZ + AT resorts** work **out of the box** with zero setup via built-in live feeds (**14 Slovak** resorts via TMR + `SlovakHtmlResortStatusParser`, **11 Czech** resorts via SkiResort Data Hub v2 + TMR + `CzechHtmlResortStatusParser`, and **24 Austrian** resorts via Intermaps Live + TMR AT).
-- Outside those 49 covered resorts (or for preset-only resorts like Vrátna / Kouty nad Desnou whose upstream pages do not expose per-facility status), there is no single free global API for all commercial ski operators. PisteLab never fabricates fake open/closed states — instead it falls back transparently to cached OSM operational tags + an Open-Meteo summit wind-hold risk advisory, and lets power users configure any **custom Liftie / open resort JSON URL** under **Settings → Live Resort Status Feed**.
+- **67 SK + CZ + AT + DE resorts** work **out of the box** with zero setup via built-in live feeds (**14 Slovak** resorts via TMR + `SlovakHtmlResortStatusParser`, **11 Czech** resorts via SkiResort Data Hub v2 + TMR + `CzechHtmlResortStatusParser`, **24 Austrian** resorts via Intermaps Live + TMR AT, and **18 German** resorts via Intermaps Live + `GermanHtmlResortStatusParser`).
+- Outside those 67 covered resorts (or for preset-only resorts like Vrátna / Kouty nad Desnou whose upstream pages do not expose per-facility status), there is no single free global API for all commercial ski operators. PisteLab never fabricates fake open/closed states — instead it falls back transparently to cached OSM operational tags + an Open-Meteo summit wind-hold risk advisory, and lets power users configure any **custom Liftie / open resort JSON URL** under **Settings → Live Resort Status Feed**.
 
 ---
 

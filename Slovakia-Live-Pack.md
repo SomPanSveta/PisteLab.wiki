@@ -1,6 +1,6 @@
 # Slovakia Live Pack (`v0.15.0` → `v0.17.0`)
 
-Introduced in **`v0.15.0`** and expanded in **`v0.17.0`** (`Slovakia Live Pack v2`), unified alongside the **[Czechia Live Pack](Czechia-Live-Pack)** and **[Austria Live Pack](Austria-Live-Pack)** under `All / SK / CZ / AT` regional filter chips (**51 presets / 49 live feeds**), the **Slovakia Live Pack** delivers **15 built-in Slovak ski resort presets**, **14 live lift/slope/snow operational feeds**, **20 verified SHMÚ 1-minute weather stations**, official daily **HZS** avalanche bulletins (`SK-01`..`SK-08`), and **36 verified live HTTPS JPEG webcams** — **100% free and zero API keys required**.
+Introduced in **`v0.15.0`** and expanded in **`v0.17.0`** (`Slovakia Live Pack v2`), unified alongside the **[Czechia Live Pack](Czechia-Live-Pack)**, **[Austria Live Pack](Austria-Live-Pack)**, and **[Germany Live Pack](Germany-Live-Pack)** under `All / SK / CZ / AT / DE` regional filter chips (**69 presets / 67 live feeds**), the **Slovakia Live Pack** delivers **15 built-in Slovak ski resort presets**, **14 live lift/slope/snow operational feeds**, **20 verified SHMÚ 1-minute weather stations**, official daily **HZS** avalanche bulletins (`SK-01`..`SK-08`), and **36 verified live HTTPS JPEG webcams** — **100% free and zero API keys required**.
 
 ---
 
@@ -78,7 +78,7 @@ PisteLab parses the official daily **HZS / Stredisko lavínovej prevencie** EAWS
 
 ### Complete 15-Resort Slovak Catalog
 
-Unified with 12 Czech and 24 Austrian presets under `RegionalResortCatalog` (**51 presets**, **49 live feeds**) with **`All / SK / CZ / AT`** filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status**:
+Unified with 12 Czech, 24 Austrian, and 18 German presets under `RegionalResortCatalog` (**69 presets**, **67 live feeds**) with **`All / SK / CZ / AT / DE`** filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status**:
 
 | # | Resort Preset | Mountain Range | Base – Summit | Built-In Live Feed | Primary SHMÚ IDs | HZS Region |
 | :---: | :--- | :--- | :---: | :--- | :---: | :---: |

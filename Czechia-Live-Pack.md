@@ -1,8 +1,8 @@
 # Czechia Live Pack (`v0.16.0`)
 
-Introduced in **`v0.16.0`** (and expanded in **`v0.17.0`** into a unified **`SK + CZ + AT` Regional Live Pack** alongside the **[Austria Live Pack](Austria-Live-Pack)**), the **Czechia Live Pack** delivers real-time lift/slope/snow operational feeds, official ČHMÚ mountain weather stations, Horská služba ČR / EAWS daily avalanche bulletins, 12 built-in Czech ski resort presets, and live mountain webcams — **100% free and zero API keys required**.
+Introduced in **`v0.16.0`** (and expanded into a unified **`SK + CZ + AT + DE` Regional Live Pack** alongside the **[Austria Live Pack](Austria-Live-Pack)** and **[Germany Live Pack](Germany-Live-Pack)**), the **Czechia Live Pack** delivers real-time lift/slope/snow operational feeds, official ČHMÚ mountain weather stations, Horská služba ČR / EAWS daily avalanche bulletins, 12 built-in Czech ski resort presets, and live mountain webcams — **100% free and zero API keys required**.
 
-> Looking for Slovak or Austrian resorts? See the companion **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)** and **[Austria Live Pack (Intermaps, TMR, GeoSphere, LWD & EAWS)](Austria-Live-Pack)** pages.
+> Looking for Slovak, Austrian, or German resorts? See the companion **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)**, **[Austria Live Pack (Intermaps, TMR, GeoSphere, LWD & EAWS)](Austria-Live-Pack)**, and **[Germany Live Pack (Intermaps, HTML, LWD Bayern, DWD & EAWS)](Germany-Live-Pack)** pages.
 
 ---
 
@@ -67,9 +67,9 @@ PisteLab parses official daily **Horská služba ČR** bulletins published via *
 
 ---
 
-## 4. 12 Built-In Czech Resort Presets (`All / SK / CZ / AT` Filter) & Live Webcams
+## 4. 12 Built-In Czech Resort Presets (`All / SK / CZ / AT / DE` Filter) & Live Webcams
 
-Unified with the 15 Slovak and 24 Austrian presets under `RegionalResortCatalog` with OLED **`All / SK / CZ / AT`** country filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status** (locale-prioritized ordering puts CZ resorts first in `cs`, AT first in `de`, and SK first in `sk`):
+Unified with the 15 Slovak, 24 Austrian, and 18 German presets under `RegionalResortCatalog` with OLED **`All / SK / CZ / AT / DE`** country filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status** (locale-prioritized ordering puts CZ resorts first in `cs`, DE/AT first in `de`, and SK first in `sk`):
 
 | # | Resort Preset | Mountain Range | Base – Summit | Built-In Live Feed | Avalanche Region |
 | :---: | :--- | :--- | :---: | :--- | :---: |
