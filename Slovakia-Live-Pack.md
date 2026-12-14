@@ -1,6 +1,6 @@
 # Slovakia Live Pack (`v0.15.0`)
 
-Introduced in **`v0.15.0`** (and unified with the **`v0.16.0` [Czechia Live Pack](Czechia-Live-Pack)** under `All / SK / CZ` regional filter chips), the **Slovakia Live Pack** delivers real-time operational data, official mountain weather station measurements, daily avalanche bulletins, resort presets, and live webcams tailored for Slovak ski resorts — **100% free and zero API keys required**.
+Introduced in **`v0.15.0`** (and unified with the **`v0.16.0` [Czechia Live Pack](Czechia-Live-Pack)** and **`v0.17.0` [Austria Live Pack](Austria-Live-Pack)** under `All / SK / CZ / AT` regional filter chips), the **Slovakia Live Pack** delivers real-time operational data, official mountain weather station measurements, daily avalanche bulletins, resort presets, and live webcams tailored for Slovak ski resorts — **100% free and zero API keys required**.
 
 ---
 
@@ -48,7 +48,7 @@ PisteLab parses the official daily **HZS / Stredisko lavínovej prevencie** EAWS
 
 ## 4. 9 Built-In Slovak Resort Presets & 14 Live Webcams
 
-- **9 1-Tap Presets** (`SlovakResortCatalog`, unified with 12 Czech presets in `RegionalResortCatalog` with **`All / SK / CZ`** filter chips) surfaced in **Snow Forecast**, local offline search, and **Resort Explorer** with verified summit/base coordinates & elevations:
+- **9 1-Tap Presets** (`SlovakResortCatalog`, unified with 12 Czech and 24 Austrian presets in `RegionalResortCatalog` with **`All / SK / CZ / AT`** filter chips) surfaced in **Snow Forecast**, local offline search, and **Resort Explorer** with verified summit/base coordinates & elevations:
   1. **Jasná – Nízke Tatry** (2,004 m / 943 m)
   2. **Tatranská Lomnica** (2,190 m / 888 m)
   3. **Štrbské Pleso** (1,825 m / 1,378 m)

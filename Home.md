@@ -6,7 +6,7 @@
 
 **PisteLab** is a native Android & Wear OS winter sports telemetry application built with Kotlin, Jetpack Compose, Material 3, Room, Hilt, and MapLibre Native. Designed for direct-sunlight readability on snow (**Snow Light** and pure `#000000` **OLED Dark** themes) and glove-friendly control in freezing temperatures, PisteLab runs **100% free, ad-free, account-free, and API-key-free out of the box**.
 
-- **Current Version:** `v0.16.0` (`versionCode = 37`)
+- **Current Version:** `v0.17.0` (`versionCode = 38`)
 - **Official Website & 2-Step Install Guide:** [sompansveta.github.io/PisteLab](https://sompansveta.github.io/PisteLab/)
 - **Download Phone & Wear OS APKs:** [GitHub Releases](https://github.com/SomPanSveta/PisteLab/releases/latest)
 
@@ -19,8 +19,9 @@
 | **[Installation & Updates](Installation-and-Updates)** | 2-step Android APK install, built-in 1-tap SHA-256 updater, Obtainium, IzzyOnDroid, and Wear OS watch installation |
 | **[Features & 6 Winter Disciplines](Features-and-Winter-Disciplines)** | Alpine, Snowboard, Telemark, Ski Tour, Cross-Country & Snowshoe profiles, Live Piste HUD, IMU turns, Ghost Compare, E2EE Groups, Replay/MP4, Health Connect, GPS Diagnostics |
 | **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)** | Built-in live lift/slope/snow/wait feeds (Jasná, Tatranská Lomnica, Štrbské Pleso, Starý Smokovec), SHMÚ live mountain weather stations, HZS `laviny.sk` avalanche bulletins, 9 SK resort presets & 14 live webcams |
-| **[Czechia Live Pack (Data Hub, TMR, ČHMÚ & HS ČR)](Czechia-Live-Pack)** | 11 built-in Czech live lift/slope/snow feeds (SkiResort Černá hora – Pec Data Hub v2 with OSM Way ID matching, Špindlerův Mlýn, Ještěd, Klínovec, Dolní Morava, Lipno, Tanvaldský Špičák, Bílá), 24 ČHMÚ mountain stations, HS ČR / EAWS avalanche bulletins, 12 CZ presets (`All / SK / CZ` filter) & live webcams |
-| **[Maps, Offline Packs & Live Status](Maps-Offline-and-Live-Status)** | API-key-free OpenFreeMap 2D/3D ski maps, AWS Terrarium relief, 1-tap offline resort packs, Resort Explorer Piste Completion %, and 15 built-in SK+CZ live open/closed map overlays |
+| **[Czechia Live Pack (Data Hub, TMR, ČHMÚ & HS ČR)](Czechia-Live-Pack)** | 11 built-in Czech live lift/slope/snow feeds (SkiResort Černá hora – Pec Data Hub v2 with OSM Way ID matching, Špindlerův Mlýn, Ještěd, Klínovec, Dolní Morava, Lipno, Tanvaldský Špičák, Bílá), 24 ČHMÚ mountain stations, HS ČR / EAWS avalanche bulletins, 12 CZ presets & live webcams |
+| **[Austria Live Pack (Intermaps, TMR, GeoSphere, LWD & EAWS)](Austria-Live-Pack)** | 24 built-in Austrian resorts — all 24 with live lift/slope status (21 Intermaps Live JSON + 3 TMR AT), 31 GeoSphere Austria TAWES + 266 LWD Tirol snow stations (`HS` / `HSD24`), 7-state Austrian EAWS/ALBINA avalanche bulletins (141 micro-regions), 35+ verified live webcams & `All / SK / CZ / AT` filter |
+| **[Maps, Offline Packs & Live Status](Maps-Offline-and-Live-Status)** | API-key-free OpenFreeMap 2D/3D ski maps, AWS Terrarium relief, 1-tap offline resort packs, Resort Explorer Piste Completion %, and 39 built-in SK+CZ+AT live open/closed map overlays |
 | **[Cloud Backup, Import & Export](Cloud-Backup-Import-Export)** | Automatic Cloud Backup (Google Drive SAF file, synced folder rotation, HTTPS WebDAV), lossless `.zip` backup, GPX 1.1 & binary `.fit` batch import/export, Strava Web & OAuth upload, CSV export |
 | **[Wear OS App (Companion & Standalone)](Wear-OS-App)** | Companion OLED HUD, wrist HR streaming, ProtoLayout Tile, and full **Standalone Watch GPS Recording** with automatic GZIP Data Layer phone sync |
 | **[Architecture & Telemetry Engine](Architecture-and-Telemetry-Engine)** | Clean Architecture + MVI, pure-Kotlin SI-unit `domain/`, Room DB `version = 1`, Physics Engine v2 (EGM96 + barometer + Terrarium DEM + 5-state segmentation) |

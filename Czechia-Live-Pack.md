@@ -1,8 +1,8 @@
 # Czechia Live Pack (`v0.16.0`)
 
-Introduced in **`v0.16.0`**, the **Czechia Live Pack** expands PisteLab into a unified **`SK + CZ` Regional Live Pack** delivering real-time lift/slope/snow operational feeds, official ČHMÚ mountain weather stations, Horská služba ČR / EAWS daily avalanche bulletins, 12 built-in Czech ski resort presets, and live mountain webcams — **100% free and zero API keys required**.
+Introduced in **`v0.16.0`** (and expanded in **`v0.17.0`** into a unified **`SK + CZ + AT` Regional Live Pack** alongside the **[Austria Live Pack](Austria-Live-Pack)**), the **Czechia Live Pack** delivers real-time lift/slope/snow operational feeds, official ČHMÚ mountain weather stations, Horská služba ČR / EAWS daily avalanche bulletins, 12 built-in Czech ski resort presets, and live mountain webcams — **100% free and zero API keys required**.
 
-> Looking for Slovak resorts? See the companion **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)** page.
+> Looking for Slovak or Austrian resorts? See the companion **[Slovakia Live Pack (TMR, SHMÚ & HZS)](Slovakia-Live-Pack)** and **[Austria Live Pack (Intermaps, TMR, GeoSphere, LWD & EAWS)](Austria-Live-Pack)** pages.
 
 ---
 
@@ -67,9 +67,9 @@ PisteLab parses official daily **Horská služba ČR** bulletins published via *
 
 ---
 
-## 4. 12 Built-In Czech Resort Presets (`All / SK / CZ` Filter) & Live Webcams
+## 4. 12 Built-In Czech Resort Presets (`All / SK / CZ / AT` Filter) & Live Webcams
 
-Unified with the 9 Slovak presets under `RegionalResortCatalog` with OLED **`All / SK / CZ`** country filter chips in **Snow Forecast** and **Resort Explorer** (locale-prioritized ordering puts CZ resorts first in `cs` and SK resorts first in other locales):
+Unified with the 9 Slovak and 24 Austrian presets under `RegionalResortCatalog` with OLED **`All / SK / CZ / AT`** country filter chips in **Snow Forecast**, **Resort Explorer**, and **Live Status** (locale-prioritized ordering puts CZ resorts first in `cs`, AT first in `de`, and SK first in `sk`):
 
 | # | Resort Preset | Mountain Range | Base – Summit | Built-In Live Feed | Avalanche Region |
 | :---: | :--- | :--- | :---: | :--- | :---: |
