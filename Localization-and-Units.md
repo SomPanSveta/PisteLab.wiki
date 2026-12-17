@@ -1,12 +1,12 @@
 # Localization, Units & Global Offline SOS
 
-PisteLab is engineered from day one for international ski travel with **10 full languages**, **SI-in-core / localized-in-UI units**, **regional piste colors**, **dynamic TTS**, and **offline-first Mountain Rescue SOS**.
+PisteLab is engineered from day one for international ski travel with **12 full languages**, **SI-in-core / localized-in-UI units**, **regional piste colors**, **dynamic TTS**, and **offline-first Mountain Rescue SOS**.
 
 ---
 
-## 1. 10-Language Per-App Localization
+## 1. 12-Language Per-App Localization
 
-Switch languages directly under **Settings → Language** independently of your phone's system language (Android 8–15+ via `AppCompatDelegate.setApplicationLocales`):
+Switch languages directly under **Settings → Language** independently of your phone's system language (Android 8–16 via `AppCompatDelegate.setApplicationLocales`):
 
 | # | Language | Code | Android Directory |
 | :---: | :--- | :---: | :--- |
@@ -14,14 +14,16 @@ Switch languages directly under **Settings → Language** independently of your 
 | 2 | **Slovenčina** | `sk` | `res/values-sk/` |
 | 3 | **Čeština** | `cs` | `res/values-cs/` |
 | 4 | **Polski** | `pl` | `res/values-pl/` |
-| 5 | **Deutsch** | `de` | `res/values-de/` |
-| 6 | **Français** | `fr` | `res/values-fr/` |
-| 7 | **Italiano** | `it` | `res/values-it/` |
-| 8 | **Español** | `es` | `res/values-es/` |
-| 9 | **日本語 (Japanese)** | `ja` | `res/values-ja/` |
-| 10 | **简体中文 (Chinese)** | `zh-CN` | `res/values-zh-rCN/` |
+| 5 | **Slovenščina** | `sl` | `res/values-sl/` |
+| 6 | **Hrvatski** | `hr` | `res/values-hr/` |
+| 7 | **Deutsch** | `de` | `res/values-de/` |
+| 8 | **Français** | `fr` | `res/values-fr/` |
+| 9 | **Italiano** | `it` | `res/values-it/` |
+| 10 | **Español** | `es` | `res/values-es/` |
+| 11 | **日本語 (Japanese)** | `ja` | `res/values-ja/` |
+| 12 | **简体中文 (Chinese)** | `zh-CN` | `res/values-zh-rCN/` |
 
-Every build runs `LocalizationIntegrityTest` to guarantee 100% key parity, matching positional placeholders (`%1$d`, `%2$s`), valid CLDR `<plurals>` categories, and proper apostrophe escaping across all 10 locales.
+Every build runs `LocalizationIntegrityTest` to guarantee 100% key parity, matching positional placeholders (`%1$d`, `%2$s`), valid CLDR `<plurals>` categories (including Slovenian dual `two` and Slavic `few`), and proper apostrophe escaping across all 12 locales.
 
 ---
 
@@ -51,6 +53,8 @@ Accessible in 1 tap from the Track dock, Home Screen Widget, or `pistelab://sos`
 | **Italy (`IT`)** | **`118`** | Soccorso Alpino | `112` |
 | **Switzerland (`CH`)** | **`1414`** | Rega | `112` |
 | **Poland (`PL`)** | **`985`** | TOPR / GOPR | `112` |
+| **Slovenia (`SI`)** | **`112`** | GRS (Gorska reševalna zveza) | `112` |
+| **Croatia (`HR`)** | **`112`** | HGSS (Hrvatska gorska služba spašavanja) | `112` |
 | **US / Canada (`US`/`CA`)** | **`911`** | Ski Patrol / Emergency | `911` |
 | **Japan (`JP`)** | **`110`** | Mountain Rescue / Police | `119` |
 | **Rest of World** | **`112`** | International Emergency | `112` |

@@ -2,7 +2,7 @@
 
 PisteLab follows **Clean Architecture + MVI** with strict module and layer separation:
 
-- **`domain/` (Pure Kotlin):** ZERO `android.*` imports. All algorithms, parsers, and calculators operate strictly in **SI units** (`m`, `m/s`, `°C`, `degrees`, `hPa`) and raw OSM difficulty tags so the entire core runs fast as local JUnit 5 tests (**360 `:app` + 17 `:wear` unit/integration tests**).
+- **`domain/` (Pure Kotlin):** ZERO `android.*` imports. All algorithms, parsers, and calculators operate strictly in **SI units** (`m`, `m/s`, `°C`, `degrees`, `hPa`) and raw OSM difficulty tags so the entire core runs fast as local JUnit 5 tests (**570 `:app` + `:wear` unit/integration tests** across both `github` and `play` flavors).
 - **`data/`:** Room SQLite (`version = 1`), DataStore Preferences, Android Keystore (`AES-256-GCM`), Retrofit/OkHttp clients, WorkManager workers, Wear OS Data Layer bridge, and hardware sensor sources.
 - **`ui/`:** Jetpack Compose + Material 3 with `UiText` (zero hardcoded strings), `UnitFormatter`, `PisteDifficultyMapper`, Snow Light & pure `#000000` OLED Dark themes.
 

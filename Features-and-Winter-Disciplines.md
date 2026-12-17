@@ -1,6 +1,6 @@
 # Features & 6 Winter Disciplines
 
-PisteLab combines high-precision sensor fusion, resort intelligence, and glove-friendly winter UX across **four bottom navigation tabs**: **Track · Group · History · Settings**.
+PisteLab combines high-precision sensor fusion, resort intelligence, and glove-friendly winter UX across **four bottom navigation tabs**: **Track · History · Snow · Settings** (with a 1-tap **Ski Group** shortcut directly in the Track header).
 
 ---
 
@@ -44,7 +44,7 @@ History includes a **discipline filter row**, **discipline badges** on every day
 ---
 
 ## 4. Zero-Config E2EE Live Ski Groups ("Where are you?")
-- Dedicated **Group** bottom tab with a live green active-room indicator badge.
-- Temporary 24-hour rooms with 6-character codes, scannable QR codes, and clickable `pistelab://group/{code}` + HTTPS invite links — **no account or server setup required**.
+- 1-tap **Group** button in the Track header with a live green active-room indicator badge.
+- Temporary 24-hour rooms with **1-tap `+24 h` extension** (repeatable up to 7 days with E2EE peer sync so multi-day ski trips never need to recreate the room or re-invite everyone), 6-character codes, scannable QR codes, and clickable `pistelab://group/{code}` + HTTPS invite links — **no account or server setup required**.
 - Every GPS beacon is **end-to-end encrypted (`AES-256-GCM`)** over a zero-config HTTPS relay (`ntfy.sh`, with optional custom `GROUP_SYNC_URL` override).
 - Includes shared **Meet-up Pin** with live distance & compass arrow, 1-tap glove-friendly **Quick Statuses** (*Waiting at bottom*, *On lift*, *Coffee break*, *Wait for me*, *Heading to meet-up*), and an opt-in **Daily Group Leaderboard**.

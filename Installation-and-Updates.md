@@ -1,6 +1,6 @@
 # Installation & Updates
 
-PisteLab is published directly via signed **GitHub Releases** — no Google Play account, ads, or proprietary tracking SDKs required. Both the **Android phone APK** and **Wear OS watch APK** are built automatically from source on every release tag and signed with the **exact same release keystore** so Wear OS Data Layer sync works out of the box.
+PisteLab is built from a single codebase in two `distribution` flavors — **`github`** (direct signed APK on GitHub Releases with built-in 1-tap SHA-256 updater) and **`play`** (100% Google Play compliant, targeting Android 16 / API 36 with Google Play Billing 8.0.0 voluntary Tip Jar) — with zero ads, paywalls, or tracking SDKs. Both the **Android phone APK** and **Wear OS watch APK** are built automatically from source on every release tag and signed with the **exact same release keystore** so Wear OS Data Layer sync works out of the box.
 
 ---
 
@@ -42,6 +42,6 @@ PisteLab is published directly via signed **GitHub Releases** — no Google Play
      ```bash
      adb pair <watch-ip>:<pair-port>
      adb connect <watch-ip>:<debug-port>
-     adb install -r PisteLab-wear-v0.15.0-release.apk
+     adb install -r PisteLab-wear-v0.30.0-release.apk
      ```
 4. Open **PisteLab** on your watch and tap **Sync** — or start **Record on Watch** directly without carrying your phone. See [Wear OS App](Wear-OS-App) for full details.
